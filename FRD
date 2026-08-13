@@ -1,0 +1,679 @@
+# Crowd-Triggered Dynamic Bus Deployment System
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+This document defines the functional requirements for a public transport overcrowding reporting and rapid bus deployment system for Coimbatore.
+
+The system connects passengers, conductors and transport officers so that overcrowding can be reported, verified and addressed quickly.
+
+---
+
+# 2. System Actors
+
+| Actor             | Responsibility                                        |
+| ----------------- | ----------------------------------------------------- |
+| Passenger         | Report overcrowding                                   |
+| Conductor         | Verify overcrowding                                   |
+| Transport Officer | Review incidents and dispatch spare buses             |
+| Admin             | Manage system data                                    |
+| System            | Generate alerts, track incidents and maintain records |
+
+---
+
+# 3. Authentication
+
+## FR-001 User Login
+
+The system shall allow users to log in using:
+
+* Username/mobile number/email
+* Password
+
+## FR-002 Role-Based Access
+
+The system shall identify the user's role.
+
+Roles:
+
+```text
+Passenger
+Conductor
+Transport Officer
+Admin
+```
+
+Users shall only access functions permitted for their role.
+
+---
+
+# 4. Passenger Module
+
+## FR-003 Passenger Registration
+
+Passenger shall be able to register using:
+
+* Name
+* Mobile number
+* Email
+* Password
+
+## FR-004 Passenger Login
+
+Passenger shall be able to securely log into the system.
+
+## FR-005 Report Overcrowding
+
+Passenger shall be able to create an overcrowding report.
+
+Required information:
+
+* Bus stop
+* Route/bus number
+* Crowd level
+* Current location
+
+Optional:
+
+* Number of passengers waiting
+* Photo
+* Description
+
+## FR-006 Crowd Severity
+
+The passenger shall select:
+
+```text
+Moderate
+High
+Severe
+```
+
+## FR-007 GPS Location
+
+The system shall request the passenger's location and identify the nearest bus stop.
+
+The passenger shall also be able to manually select the stop.
+
+## FR-008 Report Confirmation
+
+After submission, the system shall generate an Incident ID.
+
+Example:
+
+```text
+INC-CBE-000124
+```
+
+---
+
+# 5. Conductor Module
+
+## FR-009 Conductor Login
+
+Conductors shall log into their account.
+
+## FR-010 Current Bus Assignment
+
+The system shall show the conductor:
+
+```text
+Bus Number
+Route
+Current/Next Stop
+Trip
+```
+
+## FR-011 Receive Overcrowding Alert
+
+When a passenger reports overcrowding at a stop on the conductor's upcoming route, the conductor shall receive an alert.
+
+Example:
+
+```text
+⚠️ Overcrowding Report
+
+Stop: Gandhipuram
+Route: 21B
+Reported Crowd: Severe
+
+Please verify the condition.
+```
+
+## FR-012 Verify Crowd
+
+The conductor shall select:
+
+```text
+Normal
+Moderate
+High
+Severe
+```
+
+## FR-013 Verification Remarks
+
+The conductor may add:
+
+* Passenger estimate
+* Bus occupancy
+* Remarks
+
+## FR-014 Confirm Report
+
+If the conductor confirms:
+
+```text
+High
+```
+
+or
+
+```text
+Severe
+```
+
+the system shall mark the incident as **VERIFIED**.
+
+---
+
+# 6. Transport Officer Module
+
+## FR-015 Officer Dashboard
+
+The officer shall see:
+
+* New alerts
+* Verified incidents
+* Active incidents
+* Available spare buses
+* Dispatched buses
+* Resolved incidents
+
+## FR-016 Verified Incident Alert
+
+When a conductor verifies overcrowding, the officer shall receive an immediate alert.
+
+## FR-017 Incident Details
+
+The officer shall be able to view:
+
+* Incident ID
+* Bus stop
+* Route
+* Report time
+* Passenger report
+* Conductor verification
+* Crowd severity
+* Map location
+* Nearby spare buses
+
+---
+
+# 7. Spare Bus Module
+
+## FR-018 Spare Bus List
+
+The system shall display available spare buses.
+
+Example:
+
+```text
+Bus        Depot             Status
+------------------------------------------------
+TN-38-A101 Gandhipuram      AVAILABLE
+TN-38-A102 Ukkadam          IN SERVICE
+TN-38-A103 Singanallur      AVAILABLE
+```
+
+## FR-019 Bus Status
+
+The system shall support:
+
+```text
+AVAILABLE
+DISPATCHED
+IN SERVICE
+MAINTENANCE
+OFFLINE
+```
+
+## FR-020 Nearby Spare Bus
+
+The system shall prioritize spare buses based on their distance from the affected bus stop when location data is available.
+
+## FR-021 Dispatch Bus
+
+The officer shall be able to select:
+
+**DISPATCH SPARE BUS**
+
+The system shall request confirmation before dispatch.
+
+---
+
+# 8. Dispatch Workflow
+
+After officer confirmation:
+
+```text
+Verified Incident
+       ↓
+Find Available Spare Buses
+       ↓
+Select Spare Bus
+       ↓
+Confirm Dispatch
+       ↓
+Bus Status = DISPATCHED
+       ↓
+Incident Status = BUS DISPATCHED
+```
+
+The system shall record:
+
+* Bus number
+* Incident ID
+* Officer
+* Dispatch time
+* Starting location
+* Destination
+* Dispatch status
+
+---
+
+# 9. Passenger Notification
+
+## FR-022 Notification After Verification
+
+Passenger may receive:
+
+```text
+Your overcrowding report has been verified.
+Transport authorities have been notified.
+```
+
+## FR-023 Notification After Dispatch
+
+Passenger shall receive:
+
+```text
+🚌 Spare Bus Dispatched
+
+Route: 21B
+Stop: Gandhipuram
+
+A spare bus has been dispatched.
+```
+
+## FR-024 Incident Resolution
+
+After the bus has handled the incident, the system shall mark the incident as resolved.
+
+---
+
+# 10. Incident Status
+
+The system shall support the following states:
+
+```text
+REPORTED
+     ↓
+AWAITING VERIFICATION
+     ↓
+VERIFIED
+     ↓
+OFFICER NOTIFIED
+     ↓
+BUS DISPATCHED
+     ↓
+RESOLVED
+```
+
+Alternative:
+
+```text
+REPORTED
+     ↓
+REJECTED
+```
+
+if the conductor determines there is no significant overcrowding.
+
+---
+
+# 11. Admin Module
+
+## FR-025 User Management
+
+Admin shall manage:
+
+* Passengers
+* Conductors
+* Officers
+
+## FR-026 Bus Management
+
+Admin shall add/edit:
+
+* Bus number
+* Bus type
+* Capacity
+* Depot
+* Status
+
+## FR-027 Route Management
+
+Admin shall manage:
+
+* Route number
+* Start point
+* End point
+* Stops
+* Schedule
+
+## FR-028 Bus Stop Management
+
+Admin shall manage:
+
+* Stop name
+* Latitude
+* Longitude
+* Routes passing through the stop
+
+## FR-029 Conductor Assignment
+
+Admin shall assign:
+
+```text
+Conductor → Bus → Route → Trip
+```
+
+---
+
+# 12. Map Requirements
+
+The system shall use **Leaflet + OpenStreetMap**.
+
+The map shall display:
+
+* Bus stops
+* Routes
+* Report locations
+* Verified overcrowding
+* Spare bus locations
+* Dispatched buses
+
+Markers:
+
+```text
+🔴 Severe
+🟠 High
+🟡 Moderate
+🟢 Resolved
+```
+
+---
+
+# 13. Notifications
+
+Notifications shall be generated for:
+
+### Passenger
+
+* Report submitted
+* Report verified
+* Report rejected
+* Bus dispatched
+* Incident resolved
+
+### Conductor
+
+* New overcrowding report
+* Verification required
+
+### Officer
+
+* Verified overcrowding
+* New emergency incident
+* Spare bus dispatch request
+
+---
+
+# 14. Database Requirements
+
+### Users
+
+```text
+user_id
+name
+email
+phone
+password_hash
+role
+status
+created_at
+```
+
+### Buses
+
+```text
+bus_id
+bus_number
+capacity
+bus_type
+depot_id
+status
+latitude
+longitude
+```
+
+### Routes
+
+```text
+route_id
+route_number
+start_point
+end_point
+status
+```
+
+### Stops
+
+```text
+stop_id
+stop_name
+latitude
+longitude
+```
+
+### Incidents
+
+```text
+incident_id
+passenger_id
+route_id
+stop_id
+severity
+description
+latitude
+longitude
+status
+created_at
+```
+
+### Verification
+
+```text
+verification_id
+incident_id
+conductor_id
+crowd_level
+passenger_estimate
+remarks
+verified_at
+```
+
+### Dispatch
+
+```text
+dispatch_id
+incident_id
+bus_id
+officer_id
+dispatch_location
+destination_stop
+dispatched_at
+status
+```
+
+---
+
+# 15. Business Rules
+
+### BR-001
+
+A passenger report shall **not automatically dispatch a spare bus**.
+
+### BR-002
+
+The report should be verified by the conductor of an approaching bus whenever a suitable conductor is available.
+
+### BR-003
+
+Only a Transport Officer can dispatch a spare bus.
+
+### BR-004
+
+A bus marked `MAINTENANCE` or `OFFLINE` cannot be dispatched.
+
+### BR-005
+
+A bus marked `IN SERVICE` cannot be selected as a spare bus.
+
+### BR-006
+
+A dispatched bus shall change its status from:
+
+```text
+AVAILABLE → DISPATCHED
+```
+
+### BR-007
+
+An incident cannot be marked resolved before the dispatch/response process is completed.
+
+### BR-008
+
+Every action shall be stored with timestamp and responsible user.
+
+---
+
+# 16. Core System Architecture
+
+```text
+                 PASSENGER
+                     │
+                     ↓
+             React Web Application
+                     │
+                     ↓
+              Node.js + Express
+                     │
+         ┌───────────┴───────────┐
+         ↓                       ↓
+    PostgreSQL               Socket.IO
+         │                       │
+         │              Real-Time Alerts
+         │                       │
+         ↓                       ↓
+   Transport Data        Conductor Dashboard
+                                 │
+                                 ↓
+                          Verification
+                                 │
+                                 ↓
+                       Transport Officer
+                                 │
+                                 ↓
+                        Spare Bus Database
+                                 │
+                                 ↓
+                          Dispatch Bus
+                                 │
+                                 ↓
+                         Passenger Alert
+```
+
+---
+
+# 17. Recommended Technology
+
+| Component       | Technology                    |
+| --------------- | ----------------------------- |
+| Frontend        | React.js                      |
+| UI              | Tailwind CSS                  |
+| Backend         | Node.js + Express.js          |
+| Database        | PostgreSQL                    |
+| Maps            | Leaflet + OpenStreetMap       |
+| Real-time       | Socket.IO                     |
+| Authentication  | JWT + bcrypt                  |
+| Charts          | Recharts                      |
+| Image Storage   | Supabase Storage / Cloudinary |
+| Deployment      | Vercel + Render               |
+| Version Control | Git + GitHub                  |
+
+---
+
+# 18. MVP Acceptance Criteria
+
+The prototype will be considered successful when the following scenario works:
+
+```text
+1. Passenger reports overcrowding.
+          ↓
+2. System identifies bus stop and route.
+          ↓
+3. Next bus conductor receives alert.
+          ↓
+4. Conductor verifies "SEVERE".
+          ↓
+5. Transport Officer receives alert.
+          ↓
+6. Officer sees available spare buses.
+          ↓
+7. Officer selects a spare bus.
+          ↓
+8. Bus status changes to DISPATCHED.
+          ↓
+9. Passenger receives notification.
+          ↓
+10. Incident is tracked until RESOLVED.
+```
+
+---
+
+# 19. Future Enhancements
+
+The following should **not be required for the first prototype**:
+
+* AI crowd prediction
+* Real TNSTC GPS integration
+* Automatic passenger counting
+* CCTV integration
+* IoT sensors
+* Automatic bus dispatch
+* Advanced route optimization
+
+These can be presented as future integrations.
+
+---
+
+# 20. Final System Concept
+
+### **Report → Verify → Alert → Dispatch → Resolve**
+
+The key strength of the system is that **the public can identify the problem, but the transport department retains control over verification and resource deployment**.
+
+This reduces false reports and helps transport authorities respond to overcrowding using available spare buses.

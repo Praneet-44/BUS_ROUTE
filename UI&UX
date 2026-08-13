@@ -1,0 +1,781 @@
+Create a modern, minimal, professional web application UI/UX for a **Coimbatore Public Transport Overcrowding Response & Spare Bus Deployment System**.
+
+Use the provided Dribbble **Haulix Logistics Dashboard** as the visual inspiration. Do NOT copy the design exactly. Take inspiration from its clean logistics-control-dashboard style, map-centric layout, compact status cards, fleet monitoring, clear typography, rounded panels, and operational feel.
+
+The application should look like a real transport control center, not a generic admin dashboard.
+
+## PRODUCT CONCEPT
+
+The system solves a real-time overcrowding problem:
+
+Passenger reports overcrowding at a bus stop
+→ System identifies the route and approaching bus
+→ Next bus conductor receives the report
+→ Conductor verifies the actual crowd
+→ Verified incident is sent to Transport Officer
+→ Officer checks nearby spare buses
+→ Officer dispatches a spare bus
+→ Passenger receives status notification
+→ Incident is resolved.
+
+Important:
+
+A passenger report must NOT automatically dispatch a bus.
+
+The workflow must always be:
+
+REPORT → VERIFY → ALERT → DISPATCH → RESOLVE
+
+The entire UI should be designed around this workflow.
+
+## DESIGN STYLE
+
+Create a premium SaaS/logistics dashboard aesthetic inspired by modern fleet-management products.
+
+Visual direction:
+
+* Minimal
+* Clean
+* Professional
+* Modern
+* Transport-tech / GovTech feel
+* Map-centric
+* Data-driven
+* Spacious layout
+* Rounded cards
+* Subtle borders
+* Soft shadows
+* Strong visual hierarchy
+* Excellent typography
+* Responsive
+* Desktop-first but mobile responsive
+
+Use a restrained dark/neutral interface with a single green accent and semantic status colors only where necessary.
+
+Avoid:
+
+* Excessive gradients
+* Excessive animations
+* Glassmorphism everywhere
+* Huge headings
+* Too many colors
+* Generic template appearance
+* Overloaded dashboards
+
+## TECHNOLOGY
+
+Build the frontend using:
+
+* React.js
+* Tailwind CSS
+* React Router
+* Leaflet.js
+* OpenStreetMap
+* Recharts
+* Lucide React icons
+
+Prepare the UI so it can later connect to:
+
+* Node.js + Express.js backend
+* PostgreSQL database
+* Socket.IO real-time events
+* JWT authentication
+
+For the prototype, use realistic mock data.
+
+## APPLICATION ROLES
+
+Create role-based interfaces for:
+
+1. Passenger
+2. Bus Conductor
+3. Transport Officer
+4. Admin
+
+## PAGE 1 — LANDING / LOGIN
+
+Create a simple professional landing page.
+
+Show:
+
+"Coimbatore Transit Response"
+
+Subtitle:
+
+"Report overcrowding. Verify the situation. Deploy the right bus at the right time."
+
+Include:
+
+* Passenger Login
+* Staff Login
+* About the system
+* Simple Coimbatore transport illustration/map
+
+Do not make this page overly promotional.
+
+## PAGE 2 — PASSENGER HOME
+
+Create a simple mobile-friendly passenger interface.
+
+Top:
+
+"Good Morning"
+
+"How can we help?"
+
+Main action:
+
+REPORT OVERCROWDING
+
+Large primary button.
+
+Show:
+
+* Current location
+* Nearest bus stop
+* Nearby routes
+* Active incidents nearby
+
+Example:
+
+Gandhipuram Bus Stop
+
+Routes:
+21B
+1A
+4
+
+## PAGE 3 — REPORT OVERCROWDING
+
+Create a very simple reporting flow.
+
+Fields:
+
+Bus Stop:
+Gandhipuram
+
+Route:
+21B
+
+Crowd Level:
+
+[ Moderate ]
+[ High ]
+[ Severe ]
+
+Optional:
+
+Number of people waiting
+
+Description
+
+Photo upload
+
+Location
+
+Show a small map preview.
+
+Primary button:
+
+"Submit Report"
+
+After submission:
+
+"Report Submitted"
+
+Generate:
+
+Incident ID: INC-CBE-00124
+
+Status:
+
+"Waiting for verification"
+
+## PAGE 4 — PASSENGER INCIDENT TRACKING
+
+Create a tracking page similar to a delivery/order tracking interface.
+
+Show:
+
+INC-CBE-00124
+
+Gandhipuram Bus Stop
+Route 21B
+
+Timeline:
+
+✓ Report submitted
+✓ Report received
+● Waiting for conductor verification
+○ Transport officer review
+○ Spare bus dispatch
+○ Resolved
+
+Use clear status indicators.
+
+If verified:
+
+"Overcrowding verified by conductor."
+
+If a bus is dispatched:
+
+"Additional bus dispatched."
+
+Show:
+
+Bus Number
+Estimated arrival
+Current status
+
+## PAGE 5 — CONDUCTOR DASHBOARD
+
+Create a compact mobile/tablet-friendly interface for conductors.
+
+Top:
+
+Bus 21B-07
+
+Route 21B
+
+Current Stop:
+Ukkadam
+
+Next Stop:
+Gandhipuram
+
+Main alert card:
+
+⚠️ OVERCROWDING REPORT
+
+Gandhipuram Bus Stop
+
+Reported Crowd:
+Severe
+
+Passenger Reports:
+23
+
+Time:
+08:28 AM
+
+Primary action:
+
+"VERIFY CROWD"
+
+Verification screen:
+
+Actual Crowd:
+
+[ Normal ]
+[ Moderate ]
+[ High ]
+[ Severe ]
+
+Estimated waiting passengers:
+
+[ 80 ]
+
+Remarks:
+
+[ text field ]
+
+Buttons:
+
+"Confirm"
+
+"Reject Report"
+
+Important:
+
+The conductor should NOT have the ability to dispatch a spare bus.
+
+Only verification is allowed.
+
+## PAGE 6 — TRANSPORT OFFICER DASHBOARD
+
+This is the most important page.
+
+Use the Haulix-inspired logistics dashboard structure.
+
+Layout:
+
+LEFT SIDEBAR
+
+* Dashboard
+* Live Map
+* Incidents
+* Buses
+* Routes
+* Spare Buses
+* Reports
+* Settings
+
+TOP BAR
+
+Coimbatore Transit Control
+
+Search
+
+Notifications
+
+Officer profile
+
+MAIN CONTENT
+
+Top KPI cards:
+
+Active Incidents
+8
+
+Awaiting Verification
+4
+
+Verified Overcrowding
+3
+
+Spare Buses Available
+6
+
+Buses Dispatched
+2
+
+Average Response
+7 min
+
+Below:
+
+LEFT / LARGE:
+
+LIVE MAP
+
+Use Leaflet + OpenStreetMap.
+
+Show a realistic Coimbatore map.
+
+Display:
+
+🔴 Severe overcrowding
+🟠 High overcrowding
+🟡 Moderate
+🚌 Active buses
+🟢 Available spare buses
+📍 Bus stops
+
+Use realistic Coimbatore locations such as:
+
+Gandhipuram
+Ukkadam
+Singanallur
+RS Puram
+Saibaba Colony
+Peelamedu
+Town Hall
+Ganapathy
+
+Do not claim that live GPS data is real. Use mock data clearly structured for later API integration.
+
+RIGHT:
+
+ACTIVE INCIDENTS PANEL
+
+Example:
+
+INC-CBE-00124
+Gandhipuram
+Route 21B
+Severe
+Verified
+2 min ago
+
+[View]
+
+Another:
+
+INC-CBE-00125
+Ukkadam
+Route 3
+High
+Awaiting Verification
+
+[View]
+
+BOTTOM:
+
+BUS RESOURCE PANEL
+
+Available Spare Buses:
+
+TN-38-A101
+Gandhipuram Depot
+Available
+
+TN-38-A103
+Ukkadam Depot
+Available
+
+TN-38-A108
+Singanallur Depot
+Available
+
+## PAGE 7 — INCIDENT DETAILS
+
+When officer clicks an incident, open a detailed incident page or side panel.
+
+Show:
+
+Incident ID
+INC-CBE-00124
+
+Status:
+VERIFIED
+
+Location:
+Gandhipuram Bus Stop
+
+Route:
+21B
+
+Reported:
+08:25 AM
+
+Passenger Report:
+
+Severe overcrowding
+
+Conductor Verification:
+
+Verified
+
+Verified by:
+Conductor — Bus 21B-07
+
+Actual Crowd:
+Severe
+
+Estimated Passengers:
+85
+
+Map:
+
+Show affected bus stop and nearby spare buses.
+
+Then show:
+
+NEARBY SPARE BUSES
+
+TN-38-A101
+Distance: 1.8 km
+Available
+
+TN-38-A103
+Distance: 3.1 km
+Available
+
+TN-38-A108
+Distance: 4.2 km
+Available
+
+Each should have:
+
+"Select Bus"
+
+After selecting:
+
+"Dispatch Spare Bus"
+
+Require a confirmation modal:
+
+"Dispatch TN-38-A101 to Gandhipuram?"
+
+Buttons:
+
+Cancel
+Confirm Dispatch
+
+## PAGE 8 — DISPATCH SUCCESS
+
+After dispatch:
+
+Show a clear success state.
+
+"Spare Bus Dispatched"
+
+Bus:
+TN-38-A101
+
+From:
+Gandhipuram Depot
+
+Destination:
+Gandhipuram Bus Stop
+
+Dispatched:
+08:34 AM
+
+Status:
+EN ROUTE
+
+Show map.
+
+Show timeline:
+
+✓ Incident verified
+✓ Officer notified
+✓ Spare bus selected
+✓ Bus dispatched
+● Arriving at affected stop
+
+## PAGE 9 — LIVE BUS MAP
+
+Create a full-screen map interface.
+
+Left filter panel:
+
+All
+Active
+Spare
+Dispatched
+
+Filters:
+
+Route
+Bus
+Status
+Incident
+
+Map:
+
+Coimbatore
+
+Show buses moving along routes using mock coordinates.
+
+Clicking a bus should open:
+
+Bus TN-38-A101
+
+Route:
+21B
+
+Status:
+Dispatched
+
+Speed:
+24 km/h
+
+Destination:
+Gandhipuram
+
+Incident:
+INC-CBE-00124
+
+## PAGE 10 — BUS MANAGEMENT
+
+Create fleet management page.
+
+Tabs:
+
+All
+Active
+Spare
+Dispatched
+Maintenance
+
+Table:
+
+Bus Number
+Route
+Depot
+Status
+Capacity
+Current Location
+
+Example:
+
+TN-38-A101
+21B
+Gandhipuram
+AVAILABLE
+52
+Gandhipuram Depot
+
+Use status badges.
+
+## PAGE 11 — ROUTE MANAGEMENT
+
+Show Coimbatore bus routes.
+
+Cards/table:
+
+Route
+From
+To
+Active Buses
+Incidents
+Status
+
+Example:
+
+21B
+Gandhipuram
+Ukkadam
+8 buses
+3 incidents
+Active
+
+Clicking a route should show:
+
+* Route map
+* Stops
+* Active buses
+* Incidents
+* Spare buses nearby
+
+## PAGE 12 — ANALYTICS
+
+Create a clean analytics dashboard.
+
+Charts:
+
+Overcrowding incidents by day
+
+Incidents by route
+
+Most affected bus stops
+
+Peak overcrowding hours
+
+Average verification time
+
+Average dispatch time
+
+Resolved incidents
+
+Use Recharts.
+
+Example:
+
+Most affected stops:
+
+Gandhipuram — 126
+Ukkadam — 94
+Singanallur — 83
+Town Hall — 71
+Peelamedu — 64
+
+## PAGE 13 — ADMIN
+
+Admin can manage:
+
+Users
+Conductors
+Officers
+Buses
+Routes
+Bus Stops
+Depots
+
+Include CRUD interfaces.
+
+## IMPORTANT UI BEHAVIOR
+
+Use real navigation between pages.
+
+Buttons should work.
+
+For the prototype, implement mock state management.
+
+When a passenger submits an overcrowding report:
+
+1. Create a mock incident.
+2. Set status to WAITING_FOR_VERIFICATION.
+3. Show it in the conductor dashboard.
+
+When conductor verifies:
+
+1. Update status to VERIFIED.
+2. Create an officer alert.
+3. Show it in officer dashboard.
+
+When officer dispatches:
+
+1. Change bus status from AVAILABLE to DISPATCHED.
+2. Update incident status.
+3. Display dispatch information.
+4. Show passenger notification.
+
+Use local mock data/state for the prototype.
+
+Structure the application so this mock layer can later be replaced by REST APIs and Socket.IO.
+
+## REALISTIC SAMPLE DATA
+
+Use Coimbatore-specific sample locations and routes.
+
+Use:
+
+* Gandhipuram
+* Ukkadam
+* Singanallur
+* Town Hall
+* Peelamedu
+* Ganapathy
+* RS Puram
+* Saibaba Colony
+
+Do not invent claims about real-time bus locations.
+
+Clearly structure mock data as prototype data.
+
+## RESPONSIVE DESIGN
+
+Desktop:
+
+Prioritize the Transport Officer Dashboard.
+
+Tablet:
+
+Prioritize Conductor Dashboard.
+
+Mobile:
+
+Prioritize Passenger Reporting.
+
+The passenger reporting flow should take as few steps as possible.
+
+## UX PRINCIPLE
+
+The system's most important workflow should always be visually obvious:
+
+REPORT
+↓
+VERIFY
+↓
+ALERT
+↓
+DISPATCH
+↓
+RESOLVE
+
+Make the interface feel like a real-time operational control system rather than a normal CRUD admin panel.
+
+## FINAL QUALITY REQUIREMENTS
+
+* Premium UI
+* Consistent spacing
+* Strong typography
+* Accessible contrast
+* Clean icons
+* Responsive layout
+* Smooth but subtle transitions
+* Loading states
+* Empty states
+* Error states
+* Confirmation modals for dispatch actions
+* Toast notifications
+* Realistic mock data
+* No unnecessary features
+* No AI/ML functionality
+* No fake claims of real-time data
+* No excessive animations
+
+The final result should look like a polished **GovTech + logistics fleet control platform for Coimbatore public transport**, inspired by the operational clarity of the Haulix dashboard.

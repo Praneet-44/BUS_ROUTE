@@ -1,0 +1,406 @@
+# Crowd-Triggered Dynamic Bus Deployment System
+
+## 1. Product Overview
+
+### Product Name
+
+**Crowd-Triggered Dynamic Bus Deployment System**
+
+### Target Area
+
+**Coimbatore Public Transport**
+
+### Product Type
+
+Web-based public transport monitoring and emergency resource deployment platform.
+
+### Problem
+
+During peak hours, passengers may face severe overcrowding at bus stops. Transport authorities may not know about the situation immediately, and spare buses may remain unused at nearby depots.
+
+There is currently a gap between:
+
+**Passenger experiencing overcrowding → Transport authority knowing about it → Spare bus being deployed.**
+
+The proposed system creates a real-time communication and verification workflow.
+
+### Proposed Solution
+
+The system allows passengers to report severe overcrowding at a bus stop.
+
+The report is forwarded to the **conductor of the next approaching bus** for verification.
+
+If the conductor confirms severe overcrowding, the system immediately alerts the **Transport Officer**.
+
+The officer can view nearby available spare buses and dispatch one to the affected bus stop.
+
+---
+
+# 2. Product Objective
+
+The main objective is to:
+
+* Detect overcrowding quickly.
+* Allow passengers to report overcrowding.
+* Prevent false reports through conductor verification.
+* Alert transport authorities immediately.
+* Identify nearby available spare buses.
+* Allow officers to dispatch a spare bus.
+* Notify passengers about the response.
+* Maintain a complete record of overcrowding incidents.
+* Provide transport authorities with operational statistics.
+
+---
+
+# 3. Target Users
+
+## Passenger
+
+Can:
+
+* Report overcrowding.
+* Select bus stop.
+* Select route/bus number.
+* Select crowd severity.
+* Track report status.
+* Receive notifications.
+
+## Bus Conductor
+
+Can:
+
+* Receive overcrowding alerts.
+* View affected bus stop.
+* Verify the crowd condition.
+* Report actual crowd level.
+* Confirm or reject passenger reports.
+
+## Transport Officer
+
+Can:
+
+* Receive verified overcrowding alerts.
+* View affected location on map.
+* See nearby spare buses.
+* Dispatch spare buses.
+* Monitor incidents.
+* Track response status.
+
+## Admin
+
+Can:
+
+* Manage users.
+* Manage routes.
+* Manage bus stops.
+* Manage buses.
+* Manage conductors.
+* Manage officers.
+* View system analytics.
+* Manage spare bus information.
+
+---
+
+# 4. Core Product Workflow
+
+```text
+Passenger
+    ↓
+Reports Overcrowding
+    ↓
+System identifies Route + Bus Stop
+    ↓
+Alert sent to approaching Bus Conductor
+    ↓
+Conductor verifies
+    ↓
+┌─────────────────────┐
+│                     │
+NO                   YES
+│                     │
+↓                     ↓
+Close Report       Alert Officer
+                      ↓
+              Check Spare Buses
+                      ↓
+              Select Available Bus
+                      ↓
+                 Dispatch Bus
+                      ↓
+              Passenger Notification
+                      ↓
+                Incident Resolved
+```
+
+---
+
+# 5. Main Features
+
+## 5.1 Passenger Overcrowding Report
+
+Passenger can submit:
+
+* Bus stop.
+* Route number.
+* Crowd severity.
+* Number of people waiting (optional).
+* Description.
+* Photo (optional).
+* Current location.
+
+Severity:
+
+* Normal
+* Moderate
+* High
+* Severe
+
+---
+
+## 5.2 Automatic Location Identification
+
+The system should identify:
+
+* Current location.
+* Nearest bus stop.
+* Nearby routes.
+
+The passenger can also manually select the bus stop.
+
+---
+
+## 5.3 Conductor Verification
+
+The conductor receives a notification when the next bus approaches the affected stop.
+
+The conductor can select:
+
+* Normal
+* Moderate
+* High
+* Severe
+
+The conductor can also provide:
+
+* Estimated waiting passengers.
+* Current bus occupancy.
+* Remarks.
+
+---
+
+## 5.4 Transport Officer Alert
+
+After conductor confirmation:
+
+```text
+🚨 VERIFIED OVERCROWDING
+
+Bus Stop: Gandhipuram
+Route: 21B
+Time: 08:30 AM
+Severity: Severe
+
+Verified By:
+Conductor - Bus 21B-07
+
+Nearby Spare Buses: 2
+```
+
+The officer can immediately take action.
+
+---
+
+## 5.5 Spare Bus Management
+
+The system maintains spare bus information:
+
+* Bus number.
+* Depot.
+* Current location.
+* Capacity.
+* Status.
+* Assigned route.
+* Driver.
+* Conductor.
+
+Bus statuses:
+
+```text
+AVAILABLE
+DISPATCHED
+IN SERVICE
+MAINTENANCE
+OFFLINE
+```
+
+---
+
+## 5.6 Spare Bus Dispatch
+
+Officer can select:
+
+**Dispatch Spare Bus**
+
+The system records:
+
+* Spare bus number.
+* Dispatch location.
+* Destination bus stop.
+* Dispatch time.
+* Officer.
+* Incident ID.
+
+---
+
+## 5.7 Passenger Notification
+
+Passengers receive:
+
+```text
+🚌 Additional Bus Dispatched
+
+Route: 21B
+Stop: Gandhipuram
+
+A spare bus has been dispatched
+to reduce overcrowding.
+
+Status: On the way
+```
+
+---
+
+## 5.8 Incident Tracking
+
+Every report gets an Incident ID.
+
+Example:
+
+```text
+INC-CBE-000124
+```
+
+Status:
+
+```text
+REPORTED
+     ↓
+WAITING FOR VERIFICATION
+     ↓
+VERIFIED
+     ↓
+OFFICER ALERTED
+     ↓
+BUS DISPATCHED
+     ↓
+RESOLVED
+```
+
+---
+
+# 6. Dashboard
+
+## Transport Officer Dashboard
+
+Display:
+
+```text
+ACTIVE INCIDENTS       8
+AWAITING VERIFICATION  4
+VERIFIED CROWDING      3
+SPARE BUSES AVAILABLE  6
+BUSES DISPATCHED       2
+```
+
+Map:
+
+* 🔴 Severe overcrowding
+* 🟠 High
+* 🟡 Moderate
+* 🟢 Resolved
+
+---
+
+# 7. Product Scope
+
+## MVP
+
+The first version should contain:
+
+1. Passenger login.
+2. Passenger overcrowding report.
+3. Bus stop selection.
+4. Conductor login.
+5. Conductor verification.
+6. Officer dashboard.
+7. Spare bus availability.
+8. Spare bus dispatch.
+9. Notifications.
+10. Incident tracking.
+11. Coimbatore map.
+12. Basic analytics.
+
+## Future Scope
+
+Possible future additions:
+
+* GPS-based bus tracking.
+* Automatic next-bus identification.
+* Live passenger counting.
+* QR-based passenger reporting.
+* Integration with real TNSTC systems.
+* Dynamic route adjustment.
+* Historical overcrowding analysis.
+* Predictive demand analysis.
+* Mobile application.
+* Government transport API integration.
+
+---
+
+# 8. Success Metrics
+
+The system can measure:
+
+* Average report verification time.
+* Average officer response time.
+* Average spare-bus dispatch time.
+* Number of overcrowding incidents.
+* Number of verified incidents.
+* Number of resolved incidents.
+* Number of false reports.
+* Number of spare buses deployed.
+* Most affected bus stops.
+* Most affected routes.
+
+---
+
+# 9. Key Product Principle
+
+**A passenger report alone must NOT automatically dispatch a bus.**
+
+The system follows:
+
+> **Report → Verify → Alert → Approve → Dispatch**
+
+This prevents unnecessary use of spare buses.
+
+---
+
+# 10. Product Value
+
+The system provides:
+
+**Passengers**
+→ Faster response to overcrowding.
+
+**Conductors**
+→ Direct communication with transport authorities.
+
+**Transport Officers**
+→ Real-time operational information.
+
+**Transport Department**
+→ Better utilization of spare buses.
+
+**Public**
+→ Greater transparency about transport service response.
